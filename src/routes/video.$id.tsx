@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { createFileRoute, Link } from '@tanstack/react-router'
-import { Play, ExternalLink, ArrowLeft } from 'lucide-react'
+import { Link, createFileRoute } from '@tanstack/react-router'
+import { ArrowLeft, ExternalLink, Play } from 'lucide-react'
 
 export const Route = createFileRoute('/video/$id')({ component: VideoPage })
 
@@ -8,16 +8,17 @@ function VideoPage() {
   const { id } = Route.useParams()
   const [attempted, setAttempted] = useState(false)
 
-  const youtubeDeeplink = `youtube://watch?v=${id}`
   const youtubeBrowserUrl = `https://www.youtube.com/watch?v=${id}`
   const thumbnailUrl = `https://img.youtube.com/vi/${id}/maxresdefault.jpg`
 
   const openInApp = () => {
-    window.location.href = youtubeDeeplink
+    // vnd.youtube scheme opens the YouTube app directly
+    // Format: vnd.youtube://VIDEO_ID (just the ID, no query params)
+    window.location.href = `vnd.youtube://${id}`
   }
 
   const openInBrowser = () => {
-    window.open(youtubeBrowserUrl, '_blank')
+    window.location.href = youtubeBrowserUrl
   }
 
   useEffect(() => {
@@ -25,7 +26,7 @@ function VideoPage() {
     const timer = setTimeout(() => {
       openInApp()
       setAttempted(true)
-    }, 100)
+    }, 300)
 
     return () => clearTimeout(timer)
   }, [id])
