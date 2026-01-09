@@ -1,4 +1,10 @@
-import { HeadContent, Outlet, Scripts, createRootRoute } from '@tanstack/react-router'
+import {
+  HeadContent,
+  Outlet,
+  Scripts,
+  createRootRoute,
+} from '@tanstack/react-router'
+import { Databuddy } from '@databuddy/sdk/react'
 
 import Footer from '../components/Footer'
 
@@ -19,7 +25,8 @@ export const Route = createRootRoute({
       },
       {
         name: 'description',
-        content: 'Open YouTube videos directly in the YouTube app instead of your browser',
+        content:
+          'Open YouTube videos directly in the YouTube app instead of your browser',
       },
       {
         name: 'theme-color',
@@ -57,10 +64,13 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body className="min-h-screen flex flex-col bg-zinc-950 text-zinc-100">
-        <main className="flex-1 flex flex-col">
-          {children}
-        </main>
+        <main className="flex-1 flex flex-col">{children}</main>
         <Footer />
+        <Databuddy
+          clientId="73fe0e1b-e8a7-4be5-91f2-86297f3506e0"
+          trackOutgoingLinks={true}
+          trackInteractions={true}
+        />
         <Scripts />
       </body>
     </html>
